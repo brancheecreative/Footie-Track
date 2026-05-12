@@ -1,0 +1,87 @@
+WORKSPACE ARCHITECTURE
+
+This app now has two top-level football tracking spaces:
+
+1. PICK UP
+2. COMPETITIVE
+
+The goal is to let both parts grow without tangling their logic together.
+
+
+WHAT IS SHARED
+
+These areas are safe to reuse across both sides of the app:
+
+- player avatar / photos
+- player add / edit modal
+- player attribute system
+- player quality / match impact card UI
+- generic charts
+- confirm dialogs
+- small reusable badges / chips / buttons
+- date helpers
+- local storage workspace shell
+- generic team / workspace selection shell
+
+
+WHAT MUST STAY PICK UP ONLY
+
+These are casual-session rules and should not be reused inside the competitive side unless deliberately adapted:
+
+- team balance logic
+- who had less / who had more players
+- fairness dropdowns for mixed teams
+- free placement without squad
+- rotating red vs blue casual side setup
+- pickup commentary assumptions
+- missed scheduled session tracking
+- pickup-specific session imports
+
+
+WHAT MUST STAY COMPETITIVE ONLY
+
+These should be built only inside the competitive workspace:
+
+- fixed team identity
+- opponent tracking
+- fixture list
+- league / cup context
+- season campaign progress
+- club / team colours and branding
+- team-focused match management
+- competitive squad structure
+
+
+PLAYER MODEL RULE
+
+The player model is shared, but the session logic is not.
+
+That means:
+
+- player quality
+- match impact
+- hidden attributes
+- build / age / physique logic
+- form / accolades
+
+can all be reused.
+
+But how matches are entered and interpreted should stay separate between pickup and competitive.
+
+
+DEVELOPMENT RULE
+
+When adding new features:
+
+- put pickup logic in pickup workspace files
+- put competitive logic in competitive workspace files
+- only place something in shared UI or shared services if it is genuinely reusable
+
+Do not add new competitive logic into pickup session files as a shortcut.
+
+
+CURRENT SAFE PATH
+
+1. Keep the current pickup tracker stable inside its own workspace.
+2. Build competitive features only inside the competitive workspace.
+3. Reuse the player model and generic UI, not pickup-specific match logic.

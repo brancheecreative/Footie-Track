@@ -1,0 +1,122 @@
+FOOTBALL APP KEYWORDS GUIDE
+
+Main keyword file:
+C:\Users\Omario\Documents\APPs projects\Football App\Run\src\keywords.js
+
+This is now the one place to edit:
+- MATCH_KEYWORDS
+- PLAYER_KEYWORDS
+- KW_BANK
+- KW_CATS
+
+What each section does:
+
+1. MATCH_KEYWORDS
+- Used for the overall match/session description.
+- Example use: "scrappy", "cold night", "end to end", "comeback".
+- These help the app understand the feel of the whole game when writing match reviews.
+
+2. PLAYER_KEYWORDS
+- Used for player-specific notes.
+- Example use: "worked hard", "great finish", "sloppy passing", "held it up".
+- These help the app understand what happened in that player's game.
+
+3. KW_BANK
+- This is the keyword picker list shown in the UI.
+- If you want a word or phrase to appear in the picker, add it here.
+- This does not automatically teach the match review writer a brand new meaning by itself.
+
+4. KW_CATS
+- These are the picker categories like General, Attack, Defending, and so on.
+
+HOW TO ADD A NEW PHRASE
+
+If you want the app to understand a new way of saying something it already knows:
+- Find an existing keyword entry with the same meaning.
+- Copy that line.
+- Change only the pattern and display text.
+- Keep the same signal.
+
+Example:
+- If the app already knows signal:"workedHard"
+- You can add another phrase like "put in a shift"
+- Keep signal:"workedHard"
+- Then the app will usually treat it like the other "worked hard" phrases
+
+HOW TO ADD A BRAND NEW IDEA
+
+If the app does not already understand that concept:
+- Add the new keyword entry in MATCH_KEYWORDS or PLAYER_KEYWORDS
+- Give it a new signal name
+- Then the app may detect it, but the report writer might not fully use it yet
+
+Important:
+- Reusing an existing signal is the safest option
+- Creating a brand new signal may also need extra code in:
+  C:\Users\Omario\Documents\APPs projects\Football App\Run\src\services\playerStats.js
+
+FIELD GUIDE
+
+For MATCH_KEYWORDS and PLAYER_KEYWORDS, each entry usually looks like this:
+
+{ pattern:/\bworked hard\b/i, signal:"workedHard", display:"worked hard", color:"#80deea" }
+
+pattern
+- What text the app looks for
+- Keep the format as a regex, like /.../i
+
+signal
+- The internal meaning
+- This is the most important field
+- Matching an existing signal lets the app reuse existing logic
+
+display
+- The readable phrase label
+
+color
+- Highlight color in the UI
+
+For KW_BANK, each entry usually looks like this:
+
+{ label:"worked hard", val:+0.2, cat:"Work Rate", type:"keyword" }
+
+label
+- The visible phrase in the picker
+
+val
+- Rating influence for picker-assisted note scoring
+
+cat
+- Which picker category it belongs to
+
+type
+- Usually "keyword" or "recognised"
+
+SAFE EDITING RULES
+
+- Best option: add new phrases that reuse an existing signal
+- Keep the structure of the line the same when copying an existing entry
+- If you only want it available in the picker, add it to KW_BANK
+- If you want the app to detect it in written notes, add it to MATCH_KEYWORDS or PLAYER_KEYWORDS
+- If you create a new category name, also add it to KW_CATS
+- Do not remove commas or brackets from nearby lines
+
+GOOD SIMPLE WORKFLOW
+
+1. Search in keywords.js for a phrase that already means something similar
+2. Copy that entry
+3. Paste it nearby
+4. Change the pattern
+5. Change the display text
+6. Keep the same signal if the meaning is the same
+7. Save and test in the app
+
+WHEN A CHANGE WILL NOT FULLY WORK YET
+
+You may need extra code changes if:
+- You create a completely new signal
+- You want that new signal to affect the generated match review wording
+- You want that new signal to affect deeper stat or narrative logic
+
+If you want, you can give Codex a phrase and ask:
+"Add this phrase using an existing signal if possible."
